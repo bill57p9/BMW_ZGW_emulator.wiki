@@ -19,6 +19,10 @@ The parts list I used is as follows:
 * USB A to B cable - to program Arduino
 * Arduino mounting plate (plus velcro)
 * 4x 8 pin DuPont housings plus pins. However you could solder instead
+* 6x MQS female pins (e.g. BMW 61136931880) - For CAN bus connections
+* CAN bus cable (twisted pair)
+
+![](/images/gateway/parts.jpg)
 
 ## CAN Bus Shield(s)
 There are various CAN bus shields available. Personally I used 2x Sunflower CAN shield v3 only because I could source them relatively cheaply and quickly. Mine came as a solder kit, which was convenient because the shield included a terminal block which would be too big for the middle card.
@@ -31,11 +35,35 @@ To provide the required separate interrupt (INT) and chip select (CS) for the tw
 1. Cut the legs of pins D2 and D10
 2. Connect pin D2 to pin D3. This could be done by soldering, however I made up a DuPont plug to connect the two pins together. I found that a 2 pin plug just fell off, so I made up a plug for the entire pin bank with unused pins fitted.
 3. Connect pin D9 to pin D10. Again, this could be done by soldering however I made up a plug.
-![](https://photos.google.com/share/AF1QipP_x2VJgdm8TTgEo_IVN0SSVAlXKZfg4B1izlvsqYi1HvtL5gWOJGWSEvHQQFU3Hw/photo/AF1QipMH7OlLdcAooJfxYtjgvl-k79PJL5EoNEYtFcc?key=akRFbWh2a3EybG5QMzJ2MzF3dmttcWpKMUZKTzhn)
-## Connectivity
+
+![](/images/gateway/upperCANshield.jpg)
+
+## CAN Connectivity
 Connect the CAN shields as follows:
 * Upper (if fitted) -> KCAN2
 * Lower -> KCAN4 / CAN Bus with target ECU connected
+
+```
+  KCAN4             CAN Gateway             KCAN2
+Terminator                                Terminator
+   +--+          +----------------+          +--+
+   |  |          |                |          |  |
+   |  |          |   CAN Shield   |XXXXXXXXXX|  |
+   |  |          |                |          |  |
+   |  |          +----------------+          |  |
+   |  |          |                |          |  |
+   |  |XXXXXXXXXX|   CAN Shield   |          |  |
+   |  |          |                |          |  |
+   |  |          +----------------+          |  |
+   |  |          |                |          |  |
+   |  |          | Arduino Uno R3 |          |  |
+   |  |          |                |          |  |
+   |  |          +----------------+          |  |
+   |  |                                      |  |
+   |  |               +------+               |  |
+   |  |XXXXXXXXXXXXXXX| ICAM |               |  |
+   +--+               +------+               +--+
+```
 
 ## Fixed Installation
 There are 3 ways to power an Arduino Uno:
@@ -43,11 +71,13 @@ There are 3 ways to power an Arduino Uno:
 2. USB-B (5V)
 3. 5V directly into the top shield header.
 For the fixed installation I used the header with a car 5V supply (populating all pins to improve adhesion), however in hindsight I would recommend using a car USB supply and a USB-A to USB-B cable.
-![](https://photos.google.com/share/AF1QipP_x2VJgdm8TTgEo_IVN0SSVAlXKZfg4B1izlvsqYi1HvtL5gWOJGWSEvHQQFU3Hw/photo/AF1QipMH7OlLdcAooJfxYtjgvl-k79PJL5EoNEYtFcc?key=akRFbWh2a3EybG5QMzJ2MzF3dmttcWpKMUZKTzhn)
+
+![](/images/gateway/power.jpg)
+
 The ICAM should be powered when the ignition is on. The retrofit kit includes a snap lock connector and instructions to power the ICAM from the PDC/PMA power feed. I used this to power the CAN Gateway too.
 
 I used a mounting plate attached to the carpet with velcro. The F46 has a convenient space under the third seat row to put the gateway.
-![](https://photos.google.com/share/AF1QipNfJ_WPigK_Vv_pAQNiKqEXYiqu5_Dy8LYfMTf30tveh2OgzQ4BTGButgrJGnxTrQ/photo/AF1QipPFxG_soa_qBsvLJQL_-Kq2Y927kWePl-ZFygw?key=OE9UQW8tRmpoMEdqVnhla0VPbWhZaTYxRTduN2VB)
+![](/images/gateway/fitted.jpg)
 
 ## Installing CAN Gateway Firmware
 Although the development environment also supports MacOS, Linux and ChromeOS, the links/detail below is for Windows as Windows is required for the BMW diagnostics/coding/programming tools.
