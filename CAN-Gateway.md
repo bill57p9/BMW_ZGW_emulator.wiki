@@ -22,7 +22,7 @@ The parts list I used is as follows:
 * 6x MQS female pins (e.g. BMW 61136931880) - For CAN bus connections
 * CAN bus cable (twisted pair)
 
-![](/images/gateway/parts.jpg)
+![](images/gateway/parts.jpg)
 
 ## CAN Bus Shield(s)
 There are various CAN bus shields available. Personally I used 2x Sunflower CAN shield v3 only because I could source them relatively cheaply and quickly. Mine came as a solder kit, which was convenient because the shield included a terminal block which would be too big for the middle card.
@@ -36,7 +36,7 @@ To provide the required separate interrupt (INT) and chip select (CS) for the tw
 2. Connect pin D2 to pin D3. This could be done by soldering, however I made up a DuPont plug to connect the two pins together. I found that a 2 pin plug just fell off, so I made up a plug for the entire pin bank with unused pins fitted.
 3. Connect pin D9 to pin D10. Again, this could be done by soldering however I made up a plug.
 
-![](/images/gateway/upperCANshield.jpg)
+![](images/gateway/upperCANshield.jpg)
 
 ## CAN Connectivity
 Connect the CAN shields as follows:
@@ -72,12 +72,12 @@ There are 3 ways to power an Arduino Uno:
 3. 5V directly into the top shield header.
 For the fixed installation I used the header with a car 5V supply (populating all pins to improve adhesion), however in hindsight I would recommend using a car USB supply and a USB-A to USB-B cable.
 
-![](/images/gateway/power.jpg)
+![](images/gateway/power.jpg)
 
 The ICAM should be powered when the ignition is on. The retrofit kit includes a snap lock connector and instructions to power the ICAM from the PDC/PMA power feed. I used this to power the CAN Gateway too.
 
 I used a mounting plate attached to the carpet with velcro. The F46 has a convenient space under the third seat row to put the gateway.
-![](/images/gateway/fitted.jpg)
+![](images/gateway/fitted.jpg)
 
 ## Installing CAN Gateway Firmware
 Although the development environment also supports MacOS, Linux and ChromeOS, the links/detail below is for Windows as Windows is required for the BMW diagnostics/coding/programming tools.
