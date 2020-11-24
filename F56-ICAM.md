@@ -4,7 +4,7 @@ This guide shows the steps to fit an ICAM to an F56 platform (F39, F4x, F5x, F60
 I believe PMA/PDC (rear parking sensors) are required.
 
 ## Hardware Required
-* DIY CAN Gateway - See [here](CAN-Gateway.md#Hardware)
+* DIY CAN Gateway - See [here](CAN-Gateway#Hardware)
 * ENET Cable
 * ICAM kit - There is a BMW kit for F4x but no kit for Mini F5x. The parts can however be purchased separately.
 * Windows 7/8/10 laptop (64 bit) for E-Sys and ZGW Proxy
@@ -13,7 +13,7 @@ I believe PMA/PDC (rear parking sensors) are required.
 * E-Sys. I found that [v3.27.1](https://mega.nz/#!4ZNlEaRZ!Gt4JF77lb3a4goFh1nwBtg7DsP6TETgmkY-QLrh1Wcw) didn't work but [v3.30.1](https://mega.nz/#!SgUHUKKY!jnIkZ67jyMJX_WjBxvtjDoB4Cp1fBF0mLXfuSR6rl3s) did. **Do not use the Token Generator - It contains malware**. [Installation instructions](https://mega.nz/#!H9AlBZKQ!-gkBqTBmYDTe_btjbxWhD4ZjvxpHrvv7kh1WesW1l5g)
 * [E-Sys Launcher Pro v2.8.2](http://tokenmaster.blogspot.com/2019/05/e-sys-launcher-pro-282.html)
 * PSdZData (only lite required) - See [here](https://www.bimmerfest.com/threads/coding-no-request-latest-software-links.983244/)
-* [ZGW Proxy](https://github.com/bill57p9/BMW_ZGW_emulator/releases/tag/v1.0.0) - Information [here](ZGW-Proxy.md)
+* [ZGW Proxy](https://github.com/bill57p9/BMW_ZGW_emulator/releases/tag/v1.0.0) - Information [here](ZGW-Proxy)
 
 ## 1. Fit ICAM
 Follow the BMW instructions to install the ICAM, including power (from PMA/PDC) and FBUS video to your headunit.
@@ -21,12 +21,12 @@ Follow the BMW instructions to install the ICAM, including power (from PMA/PDC) 
 Without LED headlights or a hybrid, your car will not have R3 / KCAN3. Instead, connect to KCAN4. On an F46 this is in the left hand side of the boot.
 
 ## 2. Build & Fit CAN Gateway
-See the [CAN Gateway page](CAN-Gateway.md)
+See the [CAN Gateway page](CAN-Gateway)
 
 ## 3. Connect E-Sys via ZGW Proxy
 1. Connect your car to your network/laptop via the ENET cable
 2. Connect a battery charger or other shore supply to your car
-3. Follow the instructions for [use the proxy](ZGW-Proxy.md#using-the-proxy)
+3. Follow the instructions for [use the proxy](ZGW-Proxy#using-the-proxy)
 4. Turn ignition on
 5. Start E-Sys Launcher and use it to launch E-Sys
 6. Click the Connect button in the toolbar

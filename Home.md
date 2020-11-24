@@ -3,17 +3,17 @@
 Originally developed for ICAM on an F46, this project offers the ability to work with CAN bus BMW/Mini ECUs in the absence of the CAN bus they expect to be found on.
 
 There are 2 components:
-* ### [CAN-Gateway](CAN-Gateway.md)
+* ### [CAN-Gateway](CAN-Gateway)
 An Arduino with 1 or 2 CAN bus shields and performs two distinct functions:
  * Provides a gateway between the connected CAN bus and the ZGW proxy via the Arduino USB connection. This is only used during diagnostics/coding/programming e.g. using ISTA or E-Sys
  * Forwards selected CAN messages (by ID) from one CAN bus to another if 2 CAN shields are fitted
-* ### [ZGW Proxy](ZGW-Proxy.md)
+* ### [ZGW Proxy](ZGW-Proxy)
 Sits between diagnostics/coding/programming software and the car to provide a proxied ENET connection routing messages either via the actual car ZGW or directly to the CAN bus.
 
 The PC diagnostics/coding/programming tools connect to the proxy instead of the car. The proxy then routes the messages to the actual car ENET connection and, if destined for the configured target ECU, onto the CAN bus via the USB connection to the CAN gateway component. Messages from the target ECU destined for the diagnostics/coding/programming tools are read directly from the CAN bus by the CAN Gateway, sent to the Proxy via the USB connection which sends them to the diagnostics/coding/programming tool.
 
 ## Background
-[I fitted the retrofit reversing camera (ICAM) to my BMW F46](F56-ICAM.md), which uses the F56 platform, only to discover that my car central gateway (ZGW) couldn't support the KCAN3 bus required for the ICAM.
+[I fitted the retrofit reversing camera (ICAM) to my BMW F46](F56-ICAM), which uses the F56 platform, only to discover that my car central gateway (ZGW) couldn't support the KCAN3 bus required for the ICAM.
 
 Other older BMW platforms support the ICAM on KCAN2 however this doesn't work on F56.
 
